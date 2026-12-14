@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-do List</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-300 px-4 pb-8">
+    <header class="text-gray-800 text-center my-6">
+        <h1 class="text-3xl sm:text-4xl font-bold">Today’s Tasks</h1>
+        <p class="text-gray-600 mt-2">Plan it. Do it. Tick it off.</p>
+    </header>
+
+    <main class="max-w-md mx-auto rounded-lg shadow-lg p-3 sm:p-4 bg-white border-t-3 border-gray-500">
+
+        <form id="form" class="mb-6 rounded-lg  p-3 sm:p-4">
+            <div class="flex flex-col gap-4 mb-4">
+                <div class="flex flex-col gap-1">
+                    <label for="task">Task</label>
+                    <input required type="text" id="task" name="task" placeholder="e.g. Finish HTML lesson"
+                           class="w-full min-w-0 rounded-lg border border-gray-400 bg-white px-3 py-2">
+                </div>
+
+                <div class="flex flex-col gap-4 sm:flex-row">
+                    <div class="flex flex-1 flex-col gap-1">
+                        <label for="date">Due Date</label>
+                        <input id="date" type="date" name="date"
+                               class="w-full min-w-0 rounded-lg border border-gray-400 bg-white px-3 py-2">
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <label for="time">Time</label>
+                        <input id="time" type="time" name="time"
+                               class="w-full min-w-0 rounded-lg border border-gray-400 bg-white px-3 py-2">
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label for="priority">Priority</label>
+                    <select required id="priority" name="priority"
+                            class="w-full rounded-lg border border-gray-400 bg-white px-3 py-2">
+                        <option value="" disabled selected>Choose priority</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit"
+                    class="w-full rounded-lg bg-indigo-600 px-4 py-3 font-semibold text-white hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 transition-colors">
+                Add Task
+            </button>
+        </form>
+
+        <h2 class="mb-3 text-center text-2xl sm:text-3xl font-bold tracking-tight text-gray-800">Task Schedule</h2>
+
+        <ul id="task-list" class="space-y-2 font-semibold">
+
+            <li class="flex items-center justify-between gap-3 rounded-lg border px-3 py-3 bg-indigo-200 text-indigo-900 hover:shadow-md transition-shadow">
+                <label for="task1" class="flex-1 break-words">Finish HTML forms lesson, due Mon (High)</label>
+                <input type="checkbox" id="task1" class="h-5 w-5 shrink-0 accent-indigo-600">
+            </li>
+
+            <li class="flex items-center justify-between gap-3 rounded-lg border px-3 py-3 bg-indigo-100 text-indigo-800 hover:shadow-md transition-shadow">
+                <label for="task2" class="flex-1 break-words">Practice building a page in Live Server, due Tue (Medium)</label>
+                <input type="checkbox" id="task2" class="h-5 w-5 shrink-0 accent-indigo-600">
+            </li>
+
+            <li class="flex items-center justify-between gap-3 rounded-lg border px-3 py-3 bg-indigo-100 text-indigo-800 hover:shadow-md transition-shadow">
+                <label for="task3" class="flex-1 break-words">Update my portfolio with a new project, due Wed (Medium)</label>
+                <input type="checkbox" id="task3" class="h-5 w-5 shrink-0 accent-indigo-600">
+            </li>
+
+            <li class="flex items-center justify-between gap-3 rounded-lg border px-3 py-3 bg-gray-100 text-gray-700 hover:shadow-md transition-shadow">
+                <label for="task4" class="flex-1 break-words">Post my LinkedIn coding update, due Thu (Low)</label>
+                <input type="checkbox" id="task4" class="h-5 w-5 shrink-0 accent-indigo-600">
+            </li>
+
+            <li class="flex items-center justify-between gap-3 rounded-lg border px-3 py-3 bg-gray-100 text-gray-700 hover:shadow-md transition-shadow">
+                <label for="task5" class="flex-1 break-words">Review notes from this week, due Fri (Low)</label>
+                <input type="checkbox" id="task5" class="h-5 w-5 shrink-0 accent-indigo-600">
+            </li>
+
+        </ul>
+
+    <div class="mt-6 border-t border-gray-300 pt-6">
+    <h2 class="mb-3 text-center text-2xl sm:text-3xl font-bold tracking-tight text-gray-500">Completed</h2>
+
+    <ul id="completed-list" class="space-y-2">
+
+        <li class="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-green-200 px-3 py-3 text-gray-500">
+            <label for="done1" class="flex-1 break-words line-through text-green-900 ">Set up VS Code and Live Server</label>
+            <input disabled selected type="checkbox" id="done1" checked class="h-5 w-5 shrink-0 accent-indigo-600">
+        </li>
+
+        <li class="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-gray-50 px-3 py-3 text-gray-500 bg-green-200">
+            <label for="done2" class="flex-1 break-words line-through text-green-900">Build the HTML structure of the to-do list</label>
+            <input disabled selected type="checkbox" id="done2" checked class="h-5 w-5 shrink-0 accent-indigo-600 ">
+        </li>
+
+    </ul>
+</div>
+
+    </main>
+
+    
+w
+    <footer class="text-center mt-4 text-sm text-gray-600">
+        <p>&copy; 2026 To-do List, Built with HTML and Tailwind</p>
+    </footer>
+
+</body>
+</html>
